@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprise For Hafsa ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(135deg,#ff1744,#ff80ab);
+ font-family:Arial,sans-serif;
+ text-align:center;
+ color:#ff1760;
+ padding:15px;
+}
+.card{
+ background:white;
+ width:100%;
+ max-width:420px;
+ padding:25px 15px;
+ border-radius:25px;
+ box-shadow:0 10px 30px #80003355;
+}
+h1{font-size:27px}
+p{color:#555;line-height:1.6}
+.gifts{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+ margin:25px 0;
+}
+.gift{
+ background:#fff0f5;
+ padding:15px;
+ border-radius:15px;
+ font-size:45px;
+ cursor:pointer;
+ border:2px solid #ffb6cc;
+}
+.gift:active{transform:scale(.9)}
+button{
+ background:#ff2878;
+ color:white;
+ border:0;
+ border-radius:25px;
+ padding:13px 25px;
+ font-size:17px;
+ cursor:pointer;
+ margin:8px;
+}
+#message{font-size:20px;font-weight:bold;margin:15px}
+#proposal{display:none}
+#no{background:#ddd;color:#333}
+</style>
+</head>
+<body>
+
+<div class="card">
+ <h1>Hey Hafsa! ❤️</h1>
+ <p>Unakkaga oru special surprise irukku! 🥰</p>
+ <p>Ella gift-um open panni paaru! 🎁</p>
+
+ <div class="gifts">
+  <div class="gift" onclick="openBox(0)">🎁</div>
+  <div class="gift" onclick="openBox(1)">🎁</div>
+  <div class="gift" onclick="openBox(2)">🎁</div>
+  <div class="gift" onclick="openBox(3)">🎁</div>
+  <div class="gift" onclick="openBox(4)">🎁</div>
+  <div class="gift" onclick="openBox(5)">🎁</div>
+ </div>
+
+ <div id="message">Choose your first gift! 💝</div>
+
+ <div id="proposal">
+  <h1>One Last Question! 💍</h1>
+  <h2>Will You Be Mine, Sanan? ❤️</h2>
+  <button onclick="yes()">YES ❤️</button>
+  <button id="no" onclick="noClick()">NO 😢</button>
+  <div id="answer"></div>
+ </div>
+</div>
+
+<script>
+const surprises = [
+ "You are so special to me! 🥹❤️",
+ "Your smile is my happiness! 😊💕",
+ "You are my favourite person! 😘",
+ "I want to make beautiful memories with you! 🌹",
+ "You make my world complete! 💖",
+ "I have one important question for you! 💍"
+];
+
+let opened = [];
+
+function openBox(i){
+ if(opened.includes(i)){
+  document.getElementById("message").innerHTML =
+  "This gift is already opened! ❤️";
+  return;
+ }
+
+ opened.push(i);
+
+ document.querySelectorAll(".gift")[i].innerHTML = "💝";
+
+ document.getElementById("message").innerHTML =
+ surprises[i];
+
+ if(opened.length === 6){
+  document.getElementById("proposal").style.display = "block";
+  document.getElementById("message").innerHTML =
+  "All surprises opened! Now one final question! 🥰";
+ }
+}
+
+function yes(){
+ document.getElementById("answer").innerHTML =
+ "<h1>YAYYYYY! 😍❤️</h1><h2>I LOVE YOU FOREVER! 💋🌹</h2>";
+}
+
+function noClick(){
+ document.getElementById("answer").innerHTML =
+ "<h2>Please think once again! 🥺❤️</h2>";
+}
+</script>
+</body>
+</html>
