@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ff0844,#ffb199);
+  font-family: Arial,sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  padding: 30px 20px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #90002d55;
+  z-index: 2;
+}
+
+h1 { color: #ff1760; }
+
+p {
+  color: #555;
+  line-height: 1.7;
+}
+
+.gift {
+  font-size: 100px;
+  cursor: pointer;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px); }
+}
+
+button {
+  background: #ff1760;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#letter {
+  display: none;
+  animation: appear 1s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: fly 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fly {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#surprise {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="first">
+  <h1>Hey My Love! 🥰</h1>
+  <p>I have a special surprise for you... ❤️</p>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <p>Touch the gift box! 💝</p>
+</div>
+
+<div class="card" id="surprise">
+  <div id="letter">
+    <div style="font-size:65px">💌</div>
+    <h1>My Sweet Love ❤️</h1>
+    <p>
+      I don't know how to explain my feelings...
+      But you are the reason behind my smile. 🥹
+    </p>
+    <p>
+      Every day I want to see your smile.
+      Every moment I want to be with you.
+    </p>
+    <h2 style="color:#ff1760">
+      I LOVE YOU FOREVER! ❤️
+    </h2>
+    <div style="font-size:45px">💍🌹😘</div>
+    <p>Will you stay with me forever? 🥺</p>
+    <button onclick="answer()">YES, FOREVER! ❤️</button>
+    <div id="answer"></div>
+  </div>
+</div>
+
+<script>
+function openGift() {
+  document.getElementById("first").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+
+  setTimeout(function() {
+    document.getElementById("letter").style.display = "block";
+  }, 500);
+}
+
+function answer() {
+  document.getElementById("answer").innerHTML =
+    "<h2>Yayyyy! 🥹❤️</h2><h3>You are my forever! 💋</h3>";
+}
+
+function makeHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = ["❤️","💖","💕","🌹","💗"][Math.floor(Math.random()*5)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (20+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(),5000);
+}
+
+setInterval(makeHeart,300);
+</script>
+
+</body>
+</html>
