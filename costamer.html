@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>\
+    <link rel="stylesheet" href="./style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <script src="script.js"></script>
+
+    <header>
+        <h1>VOGUE STYLE</h1>
+    </header>
+
+    <section id="checkout">
+
+        <h2>Customer Details</h2>
+
+        <form id="customerForm">
+
+            <input type="text" placeholder="Full Name" required>
+
+            <input type="email" placeholder="Email" required>
+
+            <input type="tel" placeholder="Phone Number" required>
+
+            <textarea placeholder="Address" required></textarea>
+
+            <button type="button"
+onclick="window.location.href='payment.html'">
+    Continue to Card Payment
+</button>
+        </form>
+
+    </section>
+
+    <script>
+        document.getElementById("customerForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            window.location.href = "./payment.html";
+
+        });
+    </script>
+
+</body>
+</html>
+
+<form id="customerForm">
+
+    <input type="text" placeholder="Full Name" required>
+
+    <input type="email" placeholder="Email" required>
+
+    <input type="tel" placeholder="Phone Number" required>
+
+    <textarea placeholder="Address" required></textarea>
+
+    <button type="submit">
+        CONTINUE TO CARD PAYMENT
+    </button>
+
+</form>
+
+<script>
+document.getElementById("customerForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    window.location.href = "payment.html";
+
+});
+</script>

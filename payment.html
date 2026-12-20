@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOGUE STYLE - Card Payment</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        .payment-box {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #191925;
+            border: 1px solid #9333ea;
+            border-radius: 15px;
+        }
+
+        .payment-box h2 {
+            text-align: center;
+            color: #c084fc;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .payment-box input {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .payment-box button {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="script.js"></script>
+
+<header>
+    <h1>VOGUE STYLE</h1>
+</header>
+
+<div class="payment-box">
+
+    <h2>Card Payment</h2>
+
+    <div class="cards">
+        <span>VISA</span>
+        <span>Mastercard</span>
+    </div>
+
+    <p>Secure Card Payment</p>
+
+    <form action="#" method="post">
+
+        <input type="text"
+        placeholder="Cardholder Name"
+        required>
+
+        <input type="text"
+        placeholder="Card Number"
+        required>
+
+        <input type="text"
+        placeholder="MM/YY"
+        required>
+
+        <input type="password"
+        placeholder="CVV"
+        required>
+
+        <button type="button"
+        onclick="alert('Connect a secure payment gateway to continue.')">
+            Pay Now
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VOGUE STYLE Card Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="hero">
+
+        <h2>Card Payment</h2>
+
+        <p>Choose Your Payment Gateway</p>
+
+        <button onclick="alert('PayHere Sandbox integration is the next step.')">
+            PAYHERE
+        </button>
+
+        <button onclick="location.href='index.html'">
+            BACK TO HOME
+        </button>
+
+    </section>
+
+</body>
+</html>
